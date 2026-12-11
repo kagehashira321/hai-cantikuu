@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Conversation ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', sans-serif;
+    color: white;
+    background: #101b35;
+    overflow-x: hidden;
+}
+
+.sky {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+    linear-gradient(180deg,
+    #111c3c 0%,
+    #384568 38%,
+    #bd8290 75%,
+    #e9b69d 100%);
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .2; }
+    to { opacity: 1; }
+}
+
+.mountains {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 210px;
+    z-index: -1;
+    background: #17253b;
+    clip-path: polygon(
+    0 55%, 12% 25%, 25% 58%,
+    40% 18%, 55% 60%, 72% 20%,
+    88% 52%, 100% 25%, 100% 100%, 0 100%);
+}
+
+.mountains::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: #26394d;
+    clip-path: polygon(
+    0 30%, 20% 60%, 40% 20%,
+    65% 65%, 85% 15%, 100% 50%,
+    100% 100%, 0 100%);
+}
+
+.container {
+    width: 100%;
+    max-width: 550px;
+    margin: auto;
+    padding: 25px 17px 55px;
+}
+
+.header {
+    text-align: center;
+    padding: 25px 5px;
+}
+
+.header .heart {
+    font-size: 36px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.15); }
+}
+
+.header h1 {
+    font-size: 25px;
+    margin: 12px 0;
+    letter-spacing: 1px;
+}
+
+.header p {
+    font-size: 13px;
+    color: #f3dce5;
+    line-height: 1.7;
+}
+
+.glass {
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 23px;
+    padding: 20px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.15);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: #f6dce6;
+}
+
+.progress {
+    height: 6px;
+    background: rgba(255,255,255,.2);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 23px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #ffd1df;
+    border-radius: 20px;
+    transition: .4s;
+}
+
+.chat {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.bubble {
+    padding: 15px 17px;
+    border-radius: 18px;
+    max-width: 92%;
+    font-size: 14px;
+    line-height: 1.8;
+    animation: appear .4s ease;
+    overflow-wrap: anywhere;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bot {
+    align-self: flex-start;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.12);
+    border-bottom-left-radius: 5px;
+}
+
+.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg,#d58ca7,#a875a0);
+    border-bottom-right-radius: 5px;
+    color: white;
+}
+
+.sender {
+    font-size: 10px;
+    opacity: .7;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.typing {
+    display: none;
+    align-self: flex-start;
+    padding: 12px 17px;
+    background: rgba(255,255,255,.15);
+    border-radius: 20px;
+    font-size: 12px;
+    color: #ffe5ef;
+}
+
+.dots {
+    display: inline-block;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%,100% { opacity: .3 }
+    50% { opacity: 1 }
+}
+
+.answer-area {
+    margin-top: 20px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 115px;
+    resize: vertical;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 15px;
+    padding: 15px;
+    background: rgba(13,24,48,.45);
+    color: white;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+textarea::placeholder {
+    color: #e2cad5;
+}
+
+textarea:focus {
+    border-color: #ffd0e1;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: .2s;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+.send-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    background: linear-gradient(135deg,#e5a5bd,#ba83aa);
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 14px;
+}
+
+.send-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.small-note {
+    font-size: 11px;
+    text-align: center;
+    color: #f1dce5;
+    margin-top: 13px;
+}
+
+.end-screen {
+    display: none;
+    text-align: center;
+    animation: appear .7s ease;
+}
+
+.end-screen h2 {
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+.end-screen p {
+    font-size: 14px;
+    line-height: 2;
+    color: #f9e7ed;
+}
+
+.heart-big {
+    font-size: 55px;
+    margin: 20px;
+}
+
+.wa-input {
+    margin-top: 22px;
+    text-align: left;
+}
+
+.wa-input label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.wa-input input {
+    width: 100%;
+    padding: 14px;
+    background: rgba(10,20,40,.5);
+    border: 1px solid #d5a3b9;
+    color: white;
+    border-radius: 12px;
+    font-size: 14px;
+    outline: none;
+}
+
+.wa-input input::placeholder {
+    color: #cdb8c8;
+}
+
+.wa-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    background: #258b69;
+    color: white;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.copy-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.2);
+    color: white;
+    border-radius: 13px;
+}
+
+.footer {
+    text-align: center;
+    padding-top: 25px;
+    font-size: 11px;
+    color: #f2d9e2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky"></div>
+<div class="stars" id="stars"></div>
+<div class="mountains"></div>
+
+<div class="container">
+
+<div class="header">
+    <div class="heart">♡</div>
+    <h1>Our Little Conversation</h1>
+    <p>
+        A little place for your thoughts,<br>
+        a little space for our story.
+    </p>
+</div>
+
+<div class="glass">
+
+<div class="progress-info">
+    <span>Our conversation</span>
+    <span id="counter">0 / 6</span>
+</div>
+
+<div class="progress">
+    <div class="progress-fill" id="progress"></div>
+</div>
+
+<div id="quiz">
+
+<div class="chat" id="chat">
+
+<div class="bubble bot">
+    <span class="sender">♡ me</span>
+    Haiii kamuuu... ada sedikit pertanyaan
+    yang pengen aku tanyain ke kamuuu.
+    Jawab dengan jujur yaaa, jangan buru-buruuu.
+    Aku pengen tau apa yang ada di pikiran kamuuu.
+    Hehehe ♡
+</div>
+
+</div>
+
+<div class="typing" id="typing">
+    sedang mengetik<span class="dots">...</span>
+</div>
+
+<div class="answer-area" id="answerArea" style="display:none">
+
+<textarea id="answer"
+placeholder="Tulis jawaban kamu di siniii... ceritain sepanjang yang kamu mau ♡"></textarea>
+
+<button class="send-btn" id="submitBtn" onclick="submitAnswer()">
+    Kirim jawaban ♡
+</button>
+
+<p class="small-note">
+    Tidak ada batasan kata. Aku mau baca semuanya.
+</p>
+
+</div>
+
+</div>
+
+<div class="end-screen" id="endScreen">
+
+<div class="heart-big">💗</div>
+
+<h2>Thank You, My Love</h2>
+
+<p>
+Yeayyyy, kamu sudah menjawab semuanya!
+<br><br>
+Makasih yaaa sudah meluangkan waktu
+buat menjawab pertanyaan-pertanyaan kecilku.
+<br><br>
+Aku akan baca setiap jawaban kamu,
+setiap kata, setiap cerita, dan setiap
+hal yang mungkin selama ini belum sempat
+kamu ceritakan.
+<br><br>
+Karena buat aku, mengenal kamu
+adalah salah satu hal yang paling indah.
+<br><br>
+<strong>With love, always. ♡</strong>
+</p>
+
+<div class="wa-input">
+<label>Nomor WhatsApp tujuan (gunakan kode negara 62)</label>
+<input
+    type="tel"
+    id="waNumber"
+    placeholder="Contoh: 628xxxxxxxxxx"
+    inputmode="numeric">
+</div>
+
+<button class="wa-btn" onclick="sendWhatsApp()">
+    ♡ KIRIM SEMUA JAWABAN KE WHATSAPP
+</button>
+
+<button class="copy-btn" onclick="copyAnswers()">
+    Salin semua jawaban
+</button>
+
+<p class="small-note">
+    Jawaban akan disiapkan otomatis.
+    Kamu tinggal menekan tombol kirim di WhatsApp.
+</p>
+
+</div>
+
+</div>
+
+<div class="footer">
+    Made with love ♡ just for you
+    <br>Under the same sky, somewhere in this universe.
+</div>
+
+</div>
+
+<script>
+
+// Bintang animasi
+const stars = document.getElementById("stars");
+
+for(let i=0;i<75;i++){
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random()*100+"%";
+    star.style.top = Math.random()*75+"%";
+    star.style.animationDelay = Math.random()*3+"s";
+    stars.appendChild(star);
+}
+
+// PERTANYAAN
+const questions = [
+"kamu lebih suka aku yang sering caper ke kamu atau lebih suka aku yang nge treat seperti orang dewasaaaa",
+
+"kamu lebih sukak aku bawel atau akuu yangg kalemmm",
+
+"kamu lebi sukaa aku yang manja atauu yangg mandiriii",
+
+"kaloo kamuu lagii betmuttt, hal apa selainn aku bawell yangg bikinn kamu betmutt",
+
+"kalo kamu ngambekkk, hal apa yanggpengenn kamuu rasainnn",
+
+"kamuu mauuu aku nge treatt nyaaa kaya gimanaa.."
+];
+
+let current = 0;
+let answers = [];
+
+const chat = document.getElementById("chat");
+const typing = document.getElementById("typing");
+const answerArea = document.getElementById("answerArea");
+const answer = document.getElementById("answer");
+const submitBtn = document.getElementById("submitBtn");
+
+function createBubble(text,type){
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble "+type;
+
+    if(type==="bot"){
+        bubble.innerHTML =
+        '<span class="sender">♡ me</span>'+
+        escapeHTML(text).replace(/\n/g,"<br>");
+    }else{
+        bubble.innerHTML =
+        '<span class="sender">♡ you</span>'+
+        escapeHTML(text).replace(/\n/g,"<br>");
+    }
+
+    chat.appendChild(bubble);
+
+    bubble.scrollIntoView({
+        behavior:"smooth",
+        block:"nearest"
+    });
+}
+
+function escapeHTML(text){
+    return text.replace(/[&<>"']/g,function(char){
+        return {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#039;"
+        }[char];
+    });
+}
+
+function updateProgress(){
+    document.getElementById("counter").textContent =
+    current+" / 6";
+
+    document.getElementById("progress").style.width =
+    (current/6*100)+"%";
+}
+
+function showQuestion(){
+
+    answerArea.style.display="none";
+    typing.style.display="block";
+
+    setTimeout(()=>{
+
+        typing.style.display="none";
+
+        createBubble(questions[current],"bot");
+
+        answerArea.style.display="block";
+        answer.value="";
+        answer.focus();
+
+        submitBtn.disabled=false;
+
+        updateProgress();
+
+    },1200);
+}
+
+function submitAnswer(){
+
+    const text = answer.value.trim();
+
+    if(!text){
+        alert("Eitsss, jawab dulu yaaa ♡");
+        answer.focus();
+        return;
+    }
+
+    submitBtn.disabled=true;
+
+    answers.push({
+        question:questions[current],
+        answer:text
+    });
+
+    createBubble(text,"user");
+
+    current++;
+
+    updateProgress();
+
+    if(current<questions.length){
+
+        typing.style.display="block";
+
+        setTimeout(()=>{
+            showQuestion();
+        },800);
+
+    }else{
+
+        answerArea.style.display="none";
+        typing.style.display="block";
+
+        setTimeout(()=>{
+
+            typing.style.display="none";
+
+            createBubble(
+                "Makasih banyakkk sudah jawab semuanya. Aku seneng bisa tau isi pikiran kamu. Jangan lupa tetap jadi diri kamu sendiri yaaa. ♡",
+                "bot"
+            );
+
+            document.getElementById("quiz").style.display="none";
+            document.getElementById("endScreen").style.display="block";
+
+            document.getElementById("progress").style.width="100%";
+            document.getElementById("counter").textContent="6 / 6";
+
+        },1300);
+    }
+}
+
+function getFullMessage(){
+
+    let message =
+    "♡ OUR LITTLE CONVERSATION ♡\n"+
+    "A collection of your thoughts.\n\n";
+
+    answers.forEach((item,index)=>{
+
+        message +=
+        "PERTANYAAN "+(index+1)+"\n"+
+        item.question+"\n\n"+
+        "JAWABAN:\n"+
+        item.answer+"\n\n"+
+        "--------------------------\n\n";
+
+    });
+
+    message +=
+    "Thank you for answering everything. ♡";
+
+    return message;
+}
+
+async function copyAnswers(){
+
+    try{
+        await navigator.clipboard.writeText(getFullMessage());
+        alert("Semua jawaban berhasil disalin! ♡");
+    }catch(error){
+
+        const temp=document.createElement("textarea");
+        temp.value=getFullMessage();
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+
+        alert("Jawaban berhasil disalin! ♡");
+    }
+}
+
+function sendWhatsApp(){
+
+    const number = document.getElementById("waNumber").value
+        .replace(/\D/g,"");
+
+    if(!number){
+        alert("Masukkan nomor WhatsApp tujuan dahulu ya!");
+        return;
+    }
+
+    if(number.length<10 || number.length>15){
+        alert("Periksa kembali nomor WhatsApp kamu.");
+        return;
+    }
+
+    const message=encodeURIComponent(getFullMessage());
+
+    const url="https://wa.me/"+number+"?text="+message;
+
+    window.location.href=url;
+}
+
+updateProgress();
+
+setTimeout(showQuestion,1000);
+
+</script>
+
+</body>
+</html>
